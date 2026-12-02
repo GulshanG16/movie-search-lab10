@@ -57,7 +57,7 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
         // Send GET /api/watchlist with credentials: "include". 
         // If response.ok is true, save the returned array in watchlist state. 
         try {
-            const response = await fetch("http://localhost:3001/api/watchlist", {
+            const response = await fetch("/api/watchlist", {
                 credentials: "include",
             });
             if (response.ok) {
@@ -77,7 +77,7 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
         // 2. setWatchlist([]) 
         // 3. navigate("/") 
         try {
-            const response = await fetch("http://localhost:3001/api/logout", {
+            const response = await fetch("/api/logout", {
                 method: "POST",
                 credentials: "include",
             });
@@ -97,7 +97,7 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
         // Include headers and credentials: "include". 
         // After a successful response, call fetchWatchlist() again. 
         try {
-            const response = await fetch("http://localhost:3001/api/watchlist", {
+            const response = await fetch("/api/watchlist", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -121,7 +121,7 @@ export default function MoviePage({ loggedInUser, setLoggedInUser }) {
         // Send DELETE /api/watchlist/:imdbID with credentials: "include". 
         // After a successful response, call fetchWatchlist() again. 
         try {
-            const response = await fetch(`http://localhost:3001/api/watchlist/${imdbID}`, {
+            const response = await fetch(`/api/watchlist/${imdbID}`, {
                 method: "DELETE",
                 credentials: "include",
             });

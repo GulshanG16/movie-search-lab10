@@ -1,5 +1,5 @@
 /* ======================================================
-    Lab 10 - server.js starter
+    Lab 11 - server.js
 ====================================================== */
 
 // ==========================================
@@ -29,11 +29,18 @@ app.use(
     })
 );
 
+app.set("trust proxy", 1);
 app.use(
     session({
-        secret: "cmpt315_lab10_secret",
+        secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
+        cookie: {
+            maxAge: 1000 * 60 * 60 * 2,
+            httpOnly: true,
+            sameSite: "lax",
+            secure: "auto",
+        },
     })
 );
 
@@ -272,9 +279,24 @@ app.get("/api/report/count", requireLogin, async (req, res) => {
 });
 
 // ==========================================
-// 6. Start the server
+// 6. Serve built React app in production
+// ==========================================
+const fs = require("fs");
+const path = require("path");
+const clientDistPath = path.join(__dirname, "..", "client", "dist");
+
+if (fs.existsSync(clientDistPath) && process.env.MODE === "production") {
+    app.use(express.static(clientDistPath));
+    app.use((req, res, next) => {
+        if (req.path.startsWith("/api")) return next();
+        res.sendFile(path.join(clientDistPath, "index.html"));
+    });
+}
+
+// ==========================================
+// 7. Start the server
 // ========================================== 
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
-}); 
+});
